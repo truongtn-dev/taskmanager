@@ -1,0 +1,27 @@
+<body>
+    <h2>Task List</h2>
+    <a href="/api/tasks/create">Create Task</a>
+    <ul>
+        <% tasks.forEach(task=> { %>
+            <li>
+                <strong>
+                    <%= task.title %>
+                </strong>
+                <form action="/api/tasks/complete/<%= task._id %>" method="POST">
+                    <button>Complete</button>
+                </form>
+                <form action="/api/tasks/delete/<%= task._id %>" method="POST">
+                    <button>Delete</button>
+                </form>
+                <br>
+                Assigned to:
+                <%= task.assignTo ? task.assignTo.name : 'Unassigned' %>
+                    (<%= task.assignTo ? task.assignTo.email : '' %>)
+                        <br>
+                        Status: <%= task.status %>
+                            <br>
+                            Completed: <%= task.completedAt %>
+            </li>
+            <% }) %>
+    </ul>
+</body>

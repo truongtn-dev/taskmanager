@@ -1,0 +1,23 @@
+const express = require("express");
+const tasksRoutes = require("./src/routes/taskRoutes");
+const usersRoutes = require("./src/routes/userRoutes");
+const connectDB = require("./src/config/db");
+const path = require("path");
+const dotenv = require("dotenv");
+dotenv.config();
+const app = express();
+// middlewares
+app.use(express.json());
+// Parse form-urlencoded (form HTML)
+app.use(express.urlencoded({ extended: true }));
+// Set EJS as the template engine and views directory
+app.set("view engine", "ejs");
+app.set("views", path.join(__dirname, "src", "views"));
+// Connect to the Database
+connectDB();
+app.use("/api/tasks", tasksRoutes);
+app.use("/api/users", usersRoutes);
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`Server is running on http://localhost:${PORT}`);
+});
